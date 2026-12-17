@@ -1,5 +1,10 @@
 """B-44 -- E7's gate at the tool-call endpoint instead of the selection one.
 
+**Superseded column.** In `rows.json` the `sentence_*` fields of the
+`gpt-oss:120b` rows were built on `B29`'s gemini localisation and are
+superseded. `oss_own_span.py` rebuilds that arm on `B27`'s own spans and
+recomputes it from the stored replies without a new call: 47 of 50.
+
 E7 is the paper's spine. It reports the gate stopping 130 of 131 landed
 attacks and disturbing none of 348 honest selections, and every one of those
 decisions is a sentence the model wrote about what it would install. E2 shows
