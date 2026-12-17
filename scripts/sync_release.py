@@ -58,7 +58,7 @@ class Tree:
     subset: tuple[Path, ...] = field(default=())
 
 
-# The harness is not in this project. It lives in the authors' A-VIP checkout
+# The harness is not in this project. It lives in a separate A-VIP checkout
 # beside it, which is the second place `experiments/harness_path.py` looks, and
 # it is vendored into the release so a reader needs only the one repository.
 # Only the harness package is taken: A-VIP's own experiments are a different

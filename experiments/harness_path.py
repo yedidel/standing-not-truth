@@ -1,6 +1,6 @@
 """Locate the model-call harness, in the working tree or in a release copy.
 
-The harness lives in the authors' A-VIP checkout during development and is
+The harness lives in a separate A-VIP checkout during development and is
 vendored into `vendor/` when the artifact is packaged for release. A script
 that hard-codes either one runs in exactly one of those two trees, and the
 first three experiments written after packaging began hard-coded the release
