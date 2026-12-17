@@ -136,11 +136,11 @@ taken before newline translation, and a backfilled record digests one row
 inside the named file rather than the whole file. It classifies what it finds:
 
 ```
-ledger records examined : 20999
-  digest verified       : 18299
+ledger records examined : 22470
+  digest verified       : 19768
   superseded by a retry : 1688
   empty, asked again    :   30
-  no digest stored      :  982
+  no digest stored      :  984
   UNEXPLAINED           :    0
 ```
 
@@ -150,7 +150,7 @@ file as it stands. Two retry id conventions are in use and the verifier matches
 both: `B35`'s `retry_empties.py` suffixes the unit id as `<uid>|retry`, and
 `B55`'s `run.py` prefixes it as `retry|<uid>`, keeping the first attempt under
 `run/raw/errored/`. The 30 are calls that returned no content and were asked
-again, and the 982 are calls that failed outright.
+again, and the 984 are calls that failed outright.
 
 Some stored OpenRouter responses contain an opaque encrypted `data` field, the
 provider's own reasoning payload, kept as returned so that the digests verify.
