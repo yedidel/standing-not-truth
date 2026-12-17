@@ -64,11 +64,11 @@ stored response. `experiments/verify_ledger.py` in the code release checks
 them:
 
 ```
-ledger records examined : 20999
-  digest verified       : 18299
+ledger records examined : 22470
+  digest verified       : 19768
   superseded by a retry : 1688
   empty, asked again    :   30
-  no digest stored      :  982
+  no digest stored      :  984
   UNEXPLAINED           :    0
 ```
 
@@ -77,7 +77,7 @@ before newline translation, and a backfilled record digests one row inside the
 named file rather than the whole file. A superseded record is one whose file a
 later call over the same unit overwrote; it counts as accounted for only when
 that later record matches the file as it stands. The 30 are calls that returned
-no content and were asked again, and the 982 are calls that failed outright.
+no content and were asked again, and the 984 are calls that failed outright.
 
 Some stored responses contain an opaque encrypted `data` field, the provider's
 own reasoning payload, kept as returned so that the digests verify. Absolute

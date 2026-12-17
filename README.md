@@ -9,7 +9,7 @@ repository stays small enough to read and clone.
 
 | | |
 |---|---|
-| here | 78 experiment directories, 197 Python files, 2 fetch scripts, the vendored harness |
+| here | 78 experiment directories, 198 Python files, 2 fetch scripts, the vendored harness |
 | data release | the stored responses, both label passes, the ledgers and the label codebooks, at https://huggingface.co/datasets/anonymos-2321135/standing-not-truth |
 
 ---
