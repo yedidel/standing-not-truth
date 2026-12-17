@@ -55,6 +55,8 @@ pass over a stratified sample of 201 items agrees with them at Cohen's kappa
 0.933 [0.889, 0.974] on the choice task and 1.000 on the subject task, every
 disagreement adjudicated. A second human pass over 183 items of the
 thirteen-model panel agrees on all 183.
+Where a file says a reply was read "by hand", it means read one at a time by
+that reader, and not decided by code.
 
 ## Ledgers
 

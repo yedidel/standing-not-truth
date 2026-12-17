@@ -11,7 +11,10 @@ file is never overwritten. Nothing else changes.
 
 **Pre-registered reading.** A second attempt that answers is labelled by hand
 exactly like the first pass. One that is again cut off stays cut off, and
-the consistency rate is then still reported as a range. The key is read from the environment and never written or printed.
+the consistency rate is then still reported as a range.
+
+Run 2026-12-17 on `OPENROUTER_API_KEY` with a cap of
+$0.60. The key is read from the environment and never written or printed.
 """
 
 from __future__ import annotations

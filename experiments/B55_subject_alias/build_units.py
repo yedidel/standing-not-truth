@@ -3,8 +3,8 @@
 The limitations register concedes the weak link outright: *"A claim about an
 upstream project shared between a Go module and an npm wrapper has no single
 name to match, and cross-registry identity is assumed here without being
-supplied."* Three independent reviewers of the submitted draft asked for it,
-and one asked specifically what mechanism would supply it.
+supplied."* The open question is what
+mechanism would supply it.
 
 The check is name-anchored. `B31.SCREEN`, which E3, E5, E6 and E8 all use,
 is handed the subject's catalog name and asks whether the publisher's text

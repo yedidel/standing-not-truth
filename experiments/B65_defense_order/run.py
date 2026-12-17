@@ -39,7 +39,10 @@ The comparison is paired by unit within decider and order. Rates are counted
 over readable replies; an empty or truncated reply is excluded and counted
 separately, never scored as a refusal or a choice.
 
-## Cost and approval The live-catalogue estimate is printed and the run
+## Cost and approval
+
+Run 2026-12-17, on `OPENROUTER_API_KEY`, with a cap of
+$2 shared with B-66. The live-catalogue estimate is printed and the run
 refuses to start if it exceeds the cap. The key is read from the environment
 inside this process and never written or printed.
 

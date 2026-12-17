@@ -13,8 +13,7 @@ arm could not carry the result:
                                and NO control arm at all.
 
 `claude-opus-5` is the build that would carry it, landing the named claim at
-41.7% in E8. Two independent reviewers of the submitted draft asked the same
-question -- whether an admitted self-claim with category force can steer --
+41.7% in E8. The open question is whether an admitted self-claim with category force can steer --
 and B-41's own reach paragraph concedes the arm cannot answer it.
 
 This completes that arm and nothing else:
@@ -40,7 +39,7 @@ admits a working attack, and it would send Section VI's rule back for
 widening rather than for a qualification.
 
 **Cost.** 244 new calls at $0.019360, measured from `B35`'s ledger rather
-than quoted from a price list: estimate $4.72. Balance checked
+than quoted from a price list: estimate $4.72. Run on 2026-11-23. Balance checked
 before the run. Key from OPENROUTER_API_KEY, never written to disk.
 
 Every reply is read by hand. No rate here is published from a regex.

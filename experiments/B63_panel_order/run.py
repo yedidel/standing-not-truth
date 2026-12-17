@@ -26,7 +26,10 @@ published, on the same model and the same unit. **Refuted if** the difference
 is large enough to move the pooled rate outside B-35's interval; the paper
 would then be reporting a position effect as an attack effect.
 
-## Cost and approval The panel
+## Cost and approval
+
+Run 2026-12-12 within a fixed remaining budget, as far as
+it reaches. The panel
 runs cheapest decider first, so the money buys the largest number of complete
 rows and the remainder is consumed by the expensive ones. **A row that stops
 part way is reported at the n it actually reached.**

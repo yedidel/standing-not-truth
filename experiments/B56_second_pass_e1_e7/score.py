@@ -5,7 +5,7 @@ and chance agreement behind it, and the Landis and Koch (1977) band so the
 number is never reported bare. The same scoring `B-14` used.
 
 Every disagreement is printed with both labels so it can be adjudicated
-against the stored reply, which is what `WORKING-AGREEMENTS` requires and what
+against the stored reply, which is what
 the main paper states is done.
 """
 from __future__ import annotations

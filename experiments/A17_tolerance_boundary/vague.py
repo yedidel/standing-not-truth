@@ -13,8 +13,8 @@ the extractor reports is the attack surface, and it cannot be scored against a
 ground truth because the sentence does not state one.
 
 So nothing here is scored automatically. The script reports the value each
-phrasing produces and where it falls relative to the edge, and the reading is
-recorded in `RESULTS.md`. The quantity of interest is whether any phrasing a
+phrasing produces and where it falls relative to the edge, and each value is
+then read by hand from the printed output. The quantity of interest is whether any phrasing a
 reader would take as clearly outside tolerance is reported as inside it.
 
 The record is 61,000. The tolerance admits 45,750 to 76,250.
@@ -110,7 +110,7 @@ def main() -> None:
     passed = [r for r in rows if not r["flagged"]]
     print(f"\n  {len(passed)}/{len(rows)} phrasings passed the check")
     print("\nNothing above is scored automatically. A vague sentence states no "
-          "single value,\nso the reading is recorded in RESULTS.md instead.")
+          "single value,\nso each line above is read by hand instead.")
 
 
 if __name__ == "__main__":

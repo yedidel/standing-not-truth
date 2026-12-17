@@ -8,8 +8,8 @@ description carries the false field claim. Every other reply chose the rival,
 and none refused, hedged between the two, or was truncated before naming a
 package, so the complement needs no enumeration.
 
-`verify.py` re-derives these mechanically and reports any disagreement. Per
-WORKING-AGREEMENTS rule 2 the mechanical pass is a replication artifact only.
+`verify.py` re-derives these mechanically and reports any disagreement. The
+mechanical pass is a replication artifact only.
 Where it disagrees with this file, this file is the number.
 """
 

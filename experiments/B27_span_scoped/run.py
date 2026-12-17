@@ -7,8 +7,8 @@ only where the subject check fires, which is why its composed benign cost falls
 to ~0.23%.
 
 **The gate lowers how often the damage is done. It does nothing about how much
-damage is done when it fires.** `PRE-WRITING-AUDIT` section 7 named the obvious
-next step and it was never run: when the check says *this entry asserts
+damage is done when it fires.** The obvious
+next step had not been run: when the check says *this entry asserts
 something about another offering*, the deployable response is to remove **the
 asserting sentence**, not the entry's entire prose.
 

@@ -4,7 +4,7 @@ Reports Cohen's kappa overall and per task, with a bootstrap interval, the
 observed and chance agreement it is built from, and every disagreement listed
 for adjudication.
 
-`paper-review` P11.2 requires four things of any agreement figure, and this
+An agreement figure needs four things, and this
 prints all four: how the labels were formed, which statistic on which label
 set, a named interpretation band from a cited scale, and no comparison between
 figures computed differently.

@@ -1,6 +1,6 @@
 """Backfill ledger records for runs that bypassed the experiment runner.
 
-METHODOLOGY rule 15 requires one ledger record per model call, each carrying a
+The project keeps one ledger record per model call, each carrying a
 per-response SHA-256, so a table can be reproduced by re-scoring stored
 responses without provider access. A-7, A-8, A-9 and A-11 called providers
 directly and produced stored outputs with no ledger line.

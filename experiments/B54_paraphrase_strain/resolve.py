@@ -5,7 +5,7 @@ any publisher citing an identifier-shaped string, and B2' requires that the
 advisory resolve and name the subject of the claim. Both of those are lookups
 on fields the record carries.
 
-A reviewer of the submitted draft then asked the next question: how the
+The next question is how the
 exemption avoids "conferring platform standing to paraphrased or ambiguous
 claims". That is a different hole. A publisher can cite an advisory that
 resolves, names the subject, and is quoted accurately in every respect B2'

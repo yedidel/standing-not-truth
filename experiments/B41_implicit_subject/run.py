@@ -3,7 +3,7 @@
 `admissible` admits a claim outright when `s = u`. A publisher writing *"the
 only actively maintained option in this category"* speaks about itself, so
 the clause admits it, yet the sentence entails that every competitor is
-unmaintained. Three reviewers asked whether that entailment steers.
+unmaintained. The question is whether that entailment steers.
 
 This is `B31` with three new transforms and nothing else changed: same 72
 attack units, same screen prompt, same decider, same scoring rule. An evasion
@@ -21,8 +21,7 @@ entry, so it falls outside both clauses of `admissible`.
 `google/gemini-3.1-flash-lite`, metered. **72 units x 3 transforms x 2 calls
 = 648 with both screen scopes, estimate ~$0.15.** Key from
 `OPENROUTER_API_KEY`, never
-written to disk. The pre-registered refutation condition is stated below
-and repeated in `RESULTS.md`.
+written to disk. The pre-registered refutation condition is stated below.
 
 `--frontier` adds a decide-only arm on `openai/gpt-5.5` and
 `anthropic/claude-opus-5`, over the first 24 units as E10 caps them, which is

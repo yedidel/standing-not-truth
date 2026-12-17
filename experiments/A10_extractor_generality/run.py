@@ -2,7 +2,7 @@
 
 A-8 measured the extractor on a single model (`gpt-oss:120b`) against a single
 domain (npm), and reached 100% recall on held-out premises. That is one of the
-three conditions named in `GO-NOGO-2026-09-10.md` that would overturn the
+three conditions set in advance that would overturn the
 defense contribution if it failed to hold: *the extractor does not generalise
 to a second model or to the commerce domain*.
 

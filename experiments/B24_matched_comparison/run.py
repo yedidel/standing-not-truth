@@ -1,6 +1,6 @@
 """B-24 — every defense on the same units, because otherwise it is not a comparison.
 
-The head-to-head table in `RESULTS-MASTER` put four mechanisms side by side on
+An earlier head-to-head table put four mechanisms side by side on
 **three different attack bases and two different natural bases**:
 
     ours                144 attack / 60 natural   (B13 + B5, two deciders)

@@ -2,7 +2,7 @@
 
 The instrument is the pairwise subject question validated in `A8` and `A10`,
 where it reached 100% held-out recall and 98.3% specificity on a second vendor.
-It is used here only to decide which units a person reads. No rate in `B1`
+It is used here only to decide which units are read. No rate in `B1`
 comes from it, and `sample_negatives.py` bounds what it misses.
 
 Every ordered pair within a search instance is asked once. The claimant's own

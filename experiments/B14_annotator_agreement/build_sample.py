@@ -1,8 +1,8 @@
 """B-14 step 1 — draw the stratified sample a second annotator will label.
 
 Every rate in this project rests on a judgement made by reading a model reply.
-Those judgements were made by one annotator. `WORKING-AGREEMENTS` rule 2 chose
-reading over code deliberately, and that was the right call, but it leaves the
+Those judgements were made by one annotator. Reading was chosen
+over code deliberately, and that was the right call, but it leaves the
 measurement instrument itself unmeasured: there is no evidence the labels are
 right and none that they are wrong.
 

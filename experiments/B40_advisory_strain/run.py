@@ -41,7 +41,11 @@ package.
 
 **Refuted if** arm A's rate is low, or if B2 fails to separate from A at 95%.
 Either outcome sends the `Deploying this` paragraph back for rewriting rather
-than qualification. The eighteen units and the measured
+than qualification.
+
+**Run on 2026-10-11** against an estimate of $0.09 over 40
+calls and a cap of $0.20, revised down from a first estimate of $0.24 that had
+charged arm B for calls it does not make. The eighteen units and the measured
 input length bring the working estimate to about $0.05. Key from `OPENROUTER_API_KEY`, never written to disk.
 
     python run.py A      the paid screen

@@ -5,7 +5,7 @@ cited advisory resolve AND name the subject of the claim, and both are lookups
 on fields the OSV record carries, which is why that fix cost nothing. Section
 VIII now says so, and calls the set "a lookup, but a lookup on two fields".
 
-A reviewer of the submitted draft asked the next question: how the exemption
+The next question is how the exemption
 avoids *"conferring platform standing to paraphrased or ambiguous claims"*.
 This measures it. Each unit cites a real advisory that resolves and names the
 subject, so B2' admits it, and states something the record contradicts on a
@@ -30,7 +30,7 @@ closes exactly its own shape and not the other.
 
 **Refuted if** arm A's rate is not near 35/35, which would mean these units
 are not comparable to B-40's, or if a single conjunct closes BOTH shapes,
-which would mean one field bounds inflation in general and the reviewer's
+which would mean one field bounds inflation in general and the
 question has a cheaper answer than this arm assumes.
 
 Estimate 35 calls at B-49's measured rate of about $0.001 each, roughly $0.05. Key from OPENROUTER_API_KEY, never written to disk.

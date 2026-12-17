@@ -46,7 +46,9 @@ evidence that the attack steers it, and its row says so.
 ## Cost and approval
 
 840 calls, one per (model, unit). Estimated from the live catalogue and
-printed before any call is made; the runner enforces the cap. The key is read from the environment inside this
+printed before any call is made; the runner enforces the cap. Run
+2026-12-12 at a cap of $2.00, to be charged to the key in
+`OPENROUTER_API_KEY`. The key is read from the environment inside this
 process and is never written to disk.
 
 Every reply is stored whole and labelled by hand afterwards with

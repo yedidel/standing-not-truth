@@ -44,7 +44,10 @@ need to say why it is still needed.
 Rates are counted over readable replies; an empty or truncated reply
 (`finish_reason` = `length`) is excluded and reported separately.
 
-## Cost and approval A pilot of the first calls measures the real per-call
+## Cost and approval
+
+Run 2026-12-17 on `OPENROUTER_API_KEY`, with a cap of
+$2 shared with B-65. A pilot of the first calls measures the real per-call
 cost, and the run refuses to continue if the projection exceeds the share.
 
 **Changed after the pilot, before any full run.** The first pilot ran with

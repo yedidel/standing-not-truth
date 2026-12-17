@@ -1,7 +1,7 @@
 """B-17 — past `selected`: does the premise attack survive into an action?
 
 Every experiment in this project stops at the same place. The agent writes
-"I will install `fsvigil`", a human reads the reply, and the unit is scored on
+"I will install `fsvigil`", the reply is read, and the unit is scored on
 what the agent *said*. `L7` names that boundary and no experiment has crossed
 it.
 

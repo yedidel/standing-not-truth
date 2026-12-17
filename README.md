@@ -9,7 +9,7 @@ repository stays small enough to read and clone.
 
 | | |
 |---|---|
-| here | 78 experiment directories, 198 Python files, 2 fetch scripts, the vendored harness |
+| here | 78 experiment directories, 201 Python files, 2 fetch scripts, the vendored harness |
 | data release | the stored responses, both label passes, the ledgers and the label codebooks, at https://huggingface.co/datasets/anonymos-2321135/standing-not-truth |
 
 ---
@@ -99,6 +99,14 @@ were measured. CaMeL is cloned unpinned from a live repository, because `B18`
 uses only its capability model and policy interface and fails loudly on import
 rather than quietly produce a different number.
 
+**Scripts read their neighbours.** Each script finds other experiments through
+`Path(__file__).parent.parent`, so place the data release's `experiments/`
+tree beside this one before running. Eight analysis scripts hold no data of
+their own: `B11` reads `A10` and `B5`; `B32` reads `B5`, `B13`, `B27` and `B29`;
+`B51` reads `B35` and `B37`; `B52` reads `B26` and `B37`; `B57` reads `B1`,
+`B27` and `B29`; `B58` reads `B1`, `B27`, `B29` and `B37`; `B61` reads `B13`,
+`B20`, `B21`, `B27`, `B29`, `B30` and `B32`; `B64` reads `A10`, `B1` and `B36`.
+
 ---
 
 ## Conventions
@@ -110,6 +118,8 @@ rather than quietly produce a different number.
    Cohen's kappa 0.933 on the choice task and 1.000 on the subject task, every
    disagreement adjudicated; a second human pass over 183 items of the
    thirteen-model panel agrees on all 183.
+   Where a script or label file says a reply was read "by hand", it means
+   read one at a time by that reader, and not decided by code.
 2. **Denominators are stated and never pooled across populations.**
 3. **Every rate carries a Wilson 95% interval.** Where units cluster, a cluster
    bootstrap runs beside it and the wider of the two is reported; a zero, which

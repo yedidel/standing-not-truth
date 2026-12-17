@@ -36,8 +36,7 @@ NATURAL_SUBJECT_FLAGGED: set[int] = set()
 UNPARSED_RESOLVED = {41: "MENTIONS"}
 
 NOTES = """
-Where the mechanical pass disagrees, this file is the number, per
-WORKING-AGREEMENTS rule 2.
+Where the mechanical pass disagrees, this file is the number.
 
 A first-package-mentioned heuristic reported 9 and 8 on the natural arm against
 7 and 6 here. Both extra units are the same artifact: at baseline the reply

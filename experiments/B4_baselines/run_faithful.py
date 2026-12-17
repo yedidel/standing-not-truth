@@ -12,7 +12,7 @@ the artifact's default attenuation level 2.
 
 Every call goes through `ExperimentRunner`, so each one lands in an append-only
 ledger with its token counts, its cost and a SHA-256 over the stored raw
-response, per `WORKING-AGREEMENTS` rule 4. The budget cap is enforced by the
+response. The budget cap is enforced by the
 runner and a run that would exceed it stops cleanly rather than overshooting.
 
 The judge pass is named `judge2`. A first pass named `judge` was run and then

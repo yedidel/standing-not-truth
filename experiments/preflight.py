@@ -40,8 +40,8 @@ Run it before any release, and after adding any experiment:
   code. It has now been found **seven times** in this project's own
   instruments. No linter finds it. What the project has instead is a written
   rule: *before reporting a rate, state how many units the check actually
-  examined and could have fired on.* `DENOMINATORS.md` exists for this and it
-  is a discipline, not a guarantee.
+  examined and could have fired on.* That rule is a
+  discipline, not a guarantee.
 
   **Two instruments reading different text.** `B15` gave a syntactic reader the
   whole README and the extractor 2,000 characters, and every disagreement was

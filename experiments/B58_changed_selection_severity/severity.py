@@ -2,8 +2,8 @@
 with what was chosen before and after and the prose that was taken.
 
 **This script assigns no label.** It prints the material both readings in
-`RESULTS.md` were made from, one unit at a time, and the worse/neutral/better
-column in that file was written by hand. A severity judgement is a reading of
+`grades.json` were made from, one unit at a time, and the worse/neutral/better
+grades in that file were written by hand. A severity judgement is a reading of
 what a reply means for the user, and no deterministic rule produces it.
 
 Changed means the hand label of the post-removal reply differs from the hand

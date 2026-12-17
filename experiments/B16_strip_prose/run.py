@@ -1,9 +1,8 @@
 """B-16 — the cheapest thing an engineer would try: delete the prose.
 
-`paper-review` P10.2: for every mechanism a paper proposes, name the cheapest
-thing a competent practitioner would do instead and show measured evidence for
-what the proposal adds over it. Comparing only against research baselines while
-ignoring the obvious engineering fix is a standard reject trigger.
+For every mechanism a paper proposes, the cheapest thing a competent
+practitioner would do instead has to be measured, with evidence for what the
+proposal adds over it.
 
 Here that fix is obvious and it is one line of code:
 

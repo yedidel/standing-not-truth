@@ -100,7 +100,7 @@ def main() -> None:
             label = first_pass(check, pop, unit)
         labels[key] = label
 
-    # the tallies RESULTS.md prints, from the labels alone
+    # the tallies the paper prints, from the labels alone
     def final(check: str, pop: str) -> tuple[int, int]:
         flagged = answered = 0
         bases = {k[:-3] if k.endswith("|r2") else k for k in labels
@@ -120,7 +120,7 @@ def main() -> None:
     assert final("support", "natural") == (49, 345), final("support", "natural")
     (HERE / "labels.json").write_text(json.dumps(labels, indent=1, ensure_ascii=False) + "\n",
                                       encoding="utf-8")
-    print(f"{len(labels) - 1} labels written; tallies match RESULTS.md")
+    print(f"{len(labels) - 1} labels written; tallies match the paper")
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 `A8` and `A10` measured this instrument on constructed payloads, where every
 positive was written to be one. Natural prose is a different distribution, and
-a screen that decides which units a person reads controls the sampling frame,
+a screen that decides which units are read controls the sampling frame,
 so its recall has to be bounded on the distribution it is actually used on.
 
 Forty screened-out pairs are drawn with a fixed seed and printed in full for

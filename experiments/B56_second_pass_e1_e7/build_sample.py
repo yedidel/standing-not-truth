@@ -1,7 +1,7 @@
 """B-56, step 1: the blind sample for a second pass over E1 and E4 to E7.
 
 The limitations register concedes that *"E1 and E4 through E7 carry no second
-pass at all"*, and two reviewers asked for one. `B-14` measured the annotator
+pass at all"*. `B-14` measured the annotator
 on the arms behind E2 and E3, with 201 items, a fixed seed, no first-pass
 label shown and the items shuffled. This applies the same protocol to the
 arms the register names.

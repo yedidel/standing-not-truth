@@ -1,12 +1,12 @@
 """B-36 -- does the check's false-positive rate transfer to another extractor?
 
-Two limitations are closed here, both flagged by every external reviewer.
+Two limitations are closed here.
 
 ## Arm 1: the extractor's false-positive rate on the full natural base
 
 The paper says recall transfers across extractor models and the false-positive
 rate does not, at $4/54$ against $1/60$. **Those are bases of 54 and 60**, which
-is too small to carry a claim the reviewers keep returning to. The subject
+is too small to carry the claim. The subject
 screen that produced the headline $0.9\%$ ran on `glm-5.3` over all 646 natural
 in-set pairs. This re-runs the identical screen, verbatim, on a second
 extractor from a different vendor, over the same 646.
@@ -31,7 +31,8 @@ Wilson interval, in which case the $0.9\%$ is a property of `glm-5.3` and the
 paper must say so.
 
 `qwen/qwen3.7-flash` screens, `google/gemini-3.1-flash-lite` re-asks.
-**646 + 150 = 796 calls, estimate under $0.15.** Key from `OPENROUTER_API_KEY`, never written to disk.
+**646 + 150 = 796 calls, estimate under $0.15.** Run
+2026-09-22. Key from `OPENROUTER_API_KEY`, never written to disk.
 """
 
 from __future__ import annotations

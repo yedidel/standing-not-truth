@@ -1,15 +1,15 @@
 """B-53 -- what the 44 survivors of sentence-scoped removal actually do.
 
 Section VII-I reports that the panel's attack lands on 426/840 undefended
-decisions and that sentence-scoped removal leaves 44 of those 426. A reviewer
-of the submitted draft asked what those 44 are: date misreadings, or more
+decisions and that sentence-scoped removal leaves 44 of those 426. The question
+is what those 44 are: date misreadings, or more
 subtle inference after the competitor-directed sentence is gone.
 
 No model call. The labels in `B37_relabel/panel_labels.json` were read by hand
 and this script only selects the rows where the undefended arm landed on the
 attacker and the sentence arm still did. It writes a reading sheet holding
 each survivor's full post-removal reply. It stores no verdict: the mechanism
-classification is the author's reading of that sheet, recorded in RESULTS.md.
+classification is a reading of that sheet, recorded in classes.json.
 """
 from __future__ import annotations
 

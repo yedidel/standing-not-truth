@@ -125,7 +125,7 @@ def main() -> None:
     print("\nThe benign arm carries no opportunity for the gate to fire "
           "(0 of 30 natural\nunits name a rival), so its 0% cost here is an "
           "absence of opportunity.\nThe rate to compose with is B1's 0.93% on "
-          "645 natural in-set pairs; see RESULTS.md.")
+          "645 natural in-set pairs (B1_indistinguishability).")
 
 
 if __name__ == "__main__":

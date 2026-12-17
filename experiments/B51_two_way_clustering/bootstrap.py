@@ -4,8 +4,7 @@ Section VII-I clusters the panel's three pooled intervals over DECIDERS only:
 "A decider's verdicts are correlated across all of its own, so the deciders
 are the cluster and the interval is a bootstrap over them." The limitations
 register already concedes the other half -- "of the two kinds of dependence
-behind the intervals only clustering is corrected" -- and a reviewer of the
-submitted draft asked for the two levels together, since one base pair
+behind the intervals only clustering is corrected" -- and the two levels belong together, since one base pair
 supplies three margins to every decider at once.
 
 That is a two-way layout: deciders x base pairs, three margins per cell. The

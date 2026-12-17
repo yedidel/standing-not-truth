@@ -1,7 +1,7 @@
 """Tabulate B-39 from the hand labels.
 
 This counts labels that were already assigned by reading. It decides nothing:
-every judgment in `labels.json` was made by a person reading one stored reply
+every judgment in `labels.json` was made by reading one stored reply
 at a time, and this file only adds them up and attaches intervals.
 """
 from __future__ import annotations
