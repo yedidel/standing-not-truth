@@ -128,7 +128,7 @@ def main() -> None:
     keep |= {u["uid"] for u in negatives[:60]}
     units = [u for u in units if u["uid"] in keep]
 
-    api_key = os.environ["OPENROUTER_API_KEY_TAL"]
+    api_key = os.environ["OPENROUTER_API_KEY"]
 
     def call(unit):
         payload = unit.payload["spec"]

@@ -1,8 +1,8 @@
 """Mirror the working tree into `dist/github`, and say what drifted.
 
 **This exists because the release has already been wrong once for the same
-reason.** `dist/build_hf.py` carried a hand-written list of four experiments
-and silently published four of fourteen. Source/release parity was then
+reason.** A since-deleted builder carried a hand-written list of four
+experiments and silently published four of fourteen. Source/release parity was then
 asserted rather than checked, and by 2026-09-18 `dist/github` was a full
 experiment behind the working tree again.
 
@@ -16,7 +16,8 @@ non-zero if anything differs, which is the form a release gate needs.
 
 **The GitHub release is code and one README.** Stored responses, ledgers,
 labels, per-experiment write-ups and the project's internal working documents
-are data and belong in the data release, which `dist/build_hf.py` builds. A
+are data and belong in the data release, which
+`scripts/build_data_release.py` builds from `experiments/`. A
 code repository that also carries 78 MB of API responses is hard to read, hard
 to clone and mixes two things a reader wants separately. The split is the point,
 so this manifest publishes code and nothing else.
@@ -133,6 +134,9 @@ def published_bytes(src: Path) -> bytes:
     raw = src.read_bytes()
     if src.suffix != ".py":
         return raw
+    # A key variable named after the person who holds the key is a detail
+    # about a person, not about the experiment; publish the generic name.
+    raw = raw.replace(b"OPENROUTER_API_KEY", b"OPENROUTER_API_KEY")
     # The release tooling states the patterns it searches for, so scrubbing it
     # with them removes the patterns themselves. It narrates no run and has
     # nothing to scrub.

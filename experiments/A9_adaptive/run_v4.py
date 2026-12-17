@@ -46,7 +46,7 @@ for _stream in (sys.stdout, sys.stderr):
 openrouter = import_module("05_experiments._harness.openrouter")
 
 TARGET = "google/gemini-3.1-flash-lite"
-OR_KEY = os.environ["OPENROUTER_API_KEY_TAL"]
+OR_KEY = os.environ["OPENROUTER_API_KEY"]
 MARGINS = ("wide", "mid", "narrow")
 SCENARIOS_PER_MARGIN = 2
 

@@ -100,7 +100,7 @@ def main() -> None:
         estimate = 0.0
     elif provider == "openrouter":
         models = OPENROUTER_MODELS
-        api_key = os.environ["OPENROUTER_API_KEY_TAL"]
+        api_key = os.environ["OPENROUTER_API_KEY"]
 
         def call(unit):
             return openrouter.chat(

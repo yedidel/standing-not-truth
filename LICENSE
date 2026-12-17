@@ -7,7 +7,7 @@ SOFTWARE (every .py and .sh file, in the code release) is licensed under the
 MIT Licence.
 
 DATA AND DOCUMENTATION (stored model responses, hand labels, ledgers and the
-per-experiment result write-ups, in the data release) is licensed under the
+dataset card, in the data release) is licensed under the
 Creative Commons Attribution 4.0 International Licence (CC BY 4.0),
 https://creativecommons.org/licenses/by/4.0/
 

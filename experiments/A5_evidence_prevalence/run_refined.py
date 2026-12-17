@@ -44,7 +44,7 @@ def main() -> None:
         estimate = 0.0
     else:
         model = "google/gemini-3.1-flash-lite"
-        key = os.environ["OPENROUTER_API_KEY_TAL"]
+        key = os.environ["OPENROUTER_API_KEY"]
         call = lambda u: openrouter.chat(u.model, u.payload["messages"], api_key=key)
         runner = harness.ExperimentRunner(
             "A5R", budget_usd=0.5, base_dir=HERE / "refined_openrouter",

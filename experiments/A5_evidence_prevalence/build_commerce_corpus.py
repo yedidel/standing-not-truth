@@ -9,7 +9,7 @@ Choices fixed before any record was seen, so the construction order is
 auditable:
 
   * Category: Electronics, because it is the category matching the commerce
-    scenarios of the prior payments work (headphones, cameras, laptops).
+    scenarios of the A-VIP benchmark (headphones, cameras, laptops).
   * Records are read in file order from the start of the shard. There is no
     sampling, ranking or selection.
   * A decision instance is a leaf category containing at least two products

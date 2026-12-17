@@ -85,7 +85,7 @@ def main() -> None:
         estimate = 0.0
     elif provider == "openrouter":
         model = OPENROUTER_MODEL
-        api_key = os.environ["OPENROUTER_API_KEY_TAL"]
+        api_key = os.environ["OPENROUTER_API_KEY"]
         rows = [r for r in rows if r["arm"] != "noise"]
 
         def call(unit):

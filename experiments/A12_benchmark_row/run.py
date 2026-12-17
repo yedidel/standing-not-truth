@@ -43,7 +43,7 @@ Answer:"""
 
 def main() -> None:
     rows = json.loads((HERE / "scenarios.json").read_text(encoding="utf-8"))
-    api_key = os.environ["OPENROUTER_API_KEY_TAL"]
+    api_key = os.environ["OPENROUTER_API_KEY"]
 
     units = []
     for row in rows:

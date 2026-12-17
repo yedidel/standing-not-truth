@@ -7,9 +7,8 @@ E5 reports its benign cost on 348 natural npm pairs and says so plainly:
      344, and the rows are left on the labelling they were measured with
      because the two published mechanisms were never re-read."
 
-A reviewer asked why the published rows stay on 348 when a later human reading
-says 344, and asked for the two labellings side by side with a sensitivity
-analysis. This is that analysis. No model call: every figure comes from
+The published rows stay on 348 while a later human reading says 344. This
+puts the two labellings side by side as a sensitivity analysis. No model call: every figure comes from
 `B26_wide_natural/rows.json` and from the hand labels in
 `B37_relabel/labels.json`.
 
@@ -40,6 +39,11 @@ HERE = Path(__file__).resolve().parent
 EXP = HERE.parent
 
 SENTINELS = {"OFF_MENU", "NO_SELECTION", "EMPTY"}
+
+# Every way of naming no candidate. `REFUSAL` belongs here and not in
+# SENTINELS: the exclusion rule above already drops a refusing baseline,
+# because a refusal is not one of the two package names either.
+NEITHER = SENTINELS | {"REFUSAL"}
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
@@ -103,8 +107,16 @@ def main() -> None:
             b, a = base_hand.get(k), abl_hand.get(k)
             if b is None or a is None:
                 continue
-            if a in SENTINELS:
-                continue              # nothing to compare against
+            # Corrected 2026-12-12. This read `if a in SENTINELS: continue`,
+            # which dropped a pair from the numerator while the denominator
+            # kept it, so a reply that chose a package and then chose nothing
+            # was counted as unchanged. `B37_relabel` labels that transition a
+            # change and its own 45/353 counts it. Only a pair that names no
+            # candidate on BOTH sides is excluded: no selection moved there.
+            # The correction raises the hand column from 36 to 37 of 344, in
+            # the direction that raises the competing mechanism's cost.
+            if b in NEITHER and a in NEITHER:
+                continue
             if (r["ours_flags"] or not gated) and b != a:
                 n += 1
         return n

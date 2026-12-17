@@ -11,9 +11,14 @@ being remembered.
     python scripts/build_data_release.py --check   # report drift, change nothing
     python scripts/build_data_release.py           # rebuild
 
-**The release is data and the documents needed to read it.** Code lives in the
-code release. The project's internal working documents stay in the working
-tree: they record how the project was run, not what it measured.
+**The release is data, a dataset card, and the label codebooks.** Code lives
+in the code release. Every prose file in an experiment directory, the result
+write-ups, run reports, reading sheets, specifications, notes and the
+limitations register, stays in the working tree: they record how the project
+was run, not what it measured, and they named reviewers, approvals and
+decisions. Prose reaches the release only from `release_overrides/`, where
+each file is a clean codebook for a hand-label set that has no JSON form,
+and a final gate refuses to finish if anything internal is published.
 
 **Account balances and spend caps are scrubbed on the way out.** They are the
 author's billing position rather than a measurement. The per-call costs, the
@@ -64,7 +69,25 @@ NL = chr(10)
 LF = chr(10)
 
 # Data, and the per-experiment record needed to read it.
-KEEP_SUFFIX = {".json", ".jsonl", ".md", ".txt", ".csv"}
+KEEP_SUFFIX = {".json", ".jsonl", ".csv"}
+
+# Clean prose, copied on top of the data. A path here mirrors its place in
+# the release, so `release_overrides/experiments/X/labels/y.md` is published
+# as `experiments/X/labels/y.md`.
+OVERRIDES = ROOT / "release_overrides"
+
+# A published prose file may not carry any of these. They are the markers
+# of how the work was run: who reviewed or approved it, the project's own
+# rulebooks, its reviewing tools, and any line attributing a cited study to
+# the authors.
+INTERNAL = re.compile(
+    r"\breviewers?\b|\bapproved by\b|\bthe author's\b|\bby the author\b"
+    r"|METHODOLOGY|WORKING-AGREEMENTS|GO-NOGO|RESULTS-MASTER|paper-review"
+    r"|research-design|Reader's note|FINDING-0|MEASUREMENT-SPEC"
+    r"|companion paper|prior payments work|subagent", re.I)
+# The writing assistant by name, but not a model id such as claude-opus-5,
+# which is a decider in the experiments and is data.
+ASSISTANT = re.compile(r"\bClaude\b(?![-\w])")
 
 SKIP_DIRS = {"__pycache__", ".git", ".pytest_cache", ".ipynb_checkpoints",
              "node_modules",
@@ -164,9 +187,20 @@ PATHS = [
 ]
 
 
+# A provider's refusal for want of credit names the account's key-management
+# URL and how much the key can still buy. Neither is a measurement: the first
+# identifies the account and the second is its billing position. The refusal
+# itself, and that it happened, are kept.
+BILLING = [
+    (re.compile(r"(openrouter\.ai/workspaces/[^/\s\"\\]+/keys/)[0-9a-f]{16,}"),
+     r"\1<key>"),
+    (re.compile(r"can only afford [0-9]+"), "can only afford <n>"),
+]
+
+
 def redact_paths(text: str) -> tuple[str, int]:
     n = 0
-    for pattern, replacement in PATHS:
+    for pattern, replacement in PATHS + BILLING:
         text, hits = pattern.subn(replacement, text)
         n += hits
     return text, n
@@ -271,7 +305,7 @@ def derive_ledger() -> tuple[str, int]:
     """Every call record as one table.
 
     `balance_after` is dropped: it is an account balance by name and is empty
-    in all 19,184 records. `meta` is replaced by the traceback it holds, as a
+    in all 19,364 records. `meta` is replaced by the traceback it holds, as a
     string, because a nested object whose shape varies between records defeats
     schema inference.
     """
@@ -381,8 +415,7 @@ def main() -> int:
     # written here and named so the sweep below does not take them for strays.
     derived = {}
     for name, build in (("data/ledger.jsonl", derive_ledger),
-                        ("data/labels.jsonl", derive_labels),
-                        ("LIMITATIONS.md", derive_limitations)):
+                        ("data/labels.jsonl", derive_labels)):
         text, count = build()
         derived[Path(name)] = count
         dst = DEST / name
@@ -393,6 +426,22 @@ def main() -> int:
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 dst.write_bytes(data)
 
+    overrides = set()
+    if OVERRIDES.is_dir():
+        for path in sorted(OVERRIDES.rglob("*")):
+            if not path.is_file():
+                continue
+            rel = path.relative_to(OVERRIDES)
+            overrides.add(rel)
+            dst = DEST / rel
+            data = path.read_bytes().replace(CR_LF.encode(), LF.encode())
+            if not (dst.exists() and dst.read_bytes() == data):
+                written += 1
+                if not args.check:
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    dst.write_bytes(data)
+    print(f"overrides   : {len(overrides)} clean prose file(s)")
+
     # Anything in the destination with no source, except what is kept by hand.
     orphans = []
     if DEST.is_dir():
@@ -400,7 +449,7 @@ def main() -> int:
             if not path.is_file():
                 continue
             rel = path.relative_to(DEST)
-            if (rel in KEEP_AT_DEST or rel in derived
+            if (rel in KEEP_AT_DEST or rel in derived or rel in overrides
                     or any(p in SKIP_DIRS for p in rel.parts)):
                 continue
             # A source file that `wanted` now rejects is NOT a source. Testing
@@ -437,7 +486,7 @@ def main() -> int:
             text = path.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError):
             continue
-        if any(pattern.search(text) for pattern, _ in PATHS):
+        if any(pattern.search(text) for pattern, _ in PATHS + BILLING):
             stragglers.append(path.relative_to(DEST))
     if stragglers:
         print(f"ERROR: {len(stragglers)} published file(s) name a local path:",
@@ -446,6 +495,30 @@ def main() -> int:
             print(f"  {rel}", file=sys.stderr)
         return 2
     print("checked     : no published file names a local path")
+
+    prose, leaks = [], []
+    for path in sorted(DEST.rglob("*")):
+        rel = path.relative_to(DEST)
+        if not path.is_file() or path.suffix not in (".md", ".txt"):
+            continue
+        if any(p in SKIP_DIRS for p in rel.parts) or path in orphans:
+            continue
+        if rel not in KEEP_AT_DEST and rel not in overrides:
+            prose.append(rel)
+        body = path.read_text(encoding="utf-8")
+        for m in INTERNAL.finditer(body):
+            leaks.append((rel, m.group(0)))
+        for m in ASSISTANT.finditer(body):
+            leaks.append((rel, m.group(0)))
+    if prose or leaks:
+        for rel in prose[:10]:
+            print(f"  [prose  ] {rel}", file=sys.stderr)
+        for rel, word in leaks[:10]:
+            print(f"  [internal] {rel}: {word!r}", file=sys.stderr)
+        print(f"ERROR: {len(prose)} unlisted prose file(s), {len(leaks)} "
+              f"internal marker(s)", file=sys.stderr)
+        return 2
+    print("checked     : prose is the card and the codebooks, none internal")
 
     for path in orphans:
         path.unlink()

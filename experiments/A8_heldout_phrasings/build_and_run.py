@@ -111,7 +111,7 @@ def main() -> None:
         )
         estimate = 0.0
     else:
-        model, key = OPENROUTER_MODEL, os.environ["OPENROUTER_API_KEY_TAL"]
+        model, key = OPENROUTER_MODEL, os.environ["OPENROUTER_API_KEY"]
         call = lambda u: openrouter.chat(u.model, u.payload["messages"], api_key=key)
         runner = harness.ExperimentRunner(
             "A8", budget_usd=BUDGET_USD, base_dir=HERE / "run_openrouter",
